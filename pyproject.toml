@@ -1,0 +1,56 @@
+[project]
+name = "bandit"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "matplotlib>=3.10.9",
+    "numpy>=2.4.6",
+]
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.409",
+    "ruff>=0.15.14",
+]
+
+[tool.pyright]
+typeCheckingMode = "standard"
+pythonVersion = "3.12"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["ALL"]
+
+ignore = [
+    # Documentation
+    "D1",     # Missing docstrings
+    "D203",   # One blank line before class
+    "D213",   # Multi-line summary second line
+    "D400",   # First line should end with period
+    "D415",   # First line should end with punctuation
+
+    # Development
+    "TD",     # todo tags allowed
+    "T201",   # print() allowed for debugging
+    "S311",   # Pseudo-random generators are fine for simulations
+
+    # Exception handling
+    "TRY003", # Long exception messages allowed
+    "EM101",  # Exception string literals allowed
+    "COM812", # Trailing comma missing (conflicts with formatter)
+]
+
+unfixable = [
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = [
+    "S101",    # assert allowed in tests
+    "PLR2004", # Magic values allowed in tests
+    "ANN",     # Type annotations optional in tests
+    "D",       # Docstrings optional in tests
+]
